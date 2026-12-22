@@ -47,20 +47,19 @@ public final class Ban {
         default: passive = type.toLowerCase() + "ed";
         }
         StringBuilder sb = new StringBuilder();
-        sb.append(format("&cYou have been %s by &o%s&c.", passive, admin != null ? admin.name : "Console"));
+        sb.append(format("\n&cYou have been &l%s&c by &o%s", passive, admin != null ? admin.name : "Console"));
         if (expiry != 0L) {
             Date now = new Date();
             Date exp = new Date(expiry);
             if (now.compareTo(exp) < 0) {
-                sb.append(format("\n&cExpiry: &o%s&c", formatDate(exp)));
+                sb.append(format("\n&cExpiry: &f%s", formatDate(exp)));
             }
         }
         if (reason != null) {
-            sb.append(format("\n&cReason: &o%s", reason));
+            sb.append(format("\n\n&cReason: &f%s", reason));
         }
-        if ("BAN".equals(type) && expiry == 0L) {
-            sb.append("\n");
-            sb.append(format("&cAppeal at &9&nhttps://cavetale.com/ban-appeal/"));
+        if ("BAN".equals(type)) {
+            sb.append(format("\n\n&cAppeal at &9&ncavetale.com/ban-appeal"));
         }
         return sb.toString();
     }
